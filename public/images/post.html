@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="explore.css" />
+  
+
+  <script src="script.js" defer></script>
+  <script>
+  function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+    const logo = document.getElementById('site-logo');
+    if (logo) {
+      logo.src = isDark ? 'Wi-dark.png' : 'Wi 250.png';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Theme initialization
+    const savedTheme = localStorage.getItem('theme');
+    const isDark = savedTheme === 'dark';
+    if (isDark) {
+      document.body.classList.add('dark-mode');
+    }
+
+    const logo = document.getElementById('site-logo');
+    if (logo) {
+      logo.src = isDark ? 'Wi-dark.png' : 'Wi 250.png';
+    }
+
+    // Sidebar handling
+    const sidebar = document.getElementById('mobileSidebar');
+    const menuToggle = document.getElementById('menuToggle');
+
+    let backdrop;
+
+    function openSidebar() {
+      sidebar.classList.add('active');
+      document.body.classList.add('no-scroll');
+
+      backdrop = document.createElement('div');
+      backdrop.classList.add('sidebar-backdrop');
+      document.body.appendChild(backdrop);
+      backdrop.addEventListener('click', closeSidebar);
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('active');
+      document.body.classList.remove('no-scroll');
+
+      if (backdrop) {
+        backdrop.removeEventListener('click', closeSidebar);
+        backdrop.remove();
+      }
+    }
+
+    menuToggle.addEventListener('click', openSidebar);
+
+    const closeBtn = sidebar.querySelector('.close-sidebar');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeSidebar);
+    }
+
+    // Load and handle modal
+    fetch('modal.html')
+      .then(response => response.text())
+      .then(data => {
+        document.body.insertAdjacentHTML('beforeend', data);
+
+        // Calendar init
+        initCalendar('.modal-wrapper');
+
+        const modal = document.getElementById('myModal');
+        const searchFieldDesktop = document.getElementById('searchFieldDesktop');
+        const searchFieldMobile = document.getElementById('searchFieldMobile');
+
+        if (modal) {
+          if (searchFieldDesktop) {
+            searchFieldDesktop.addEventListener('click', () => {
+              modal.style.display = 'block';
+            });
+          }
+
+          if (searchFieldMobile) {
+            searchFieldMobile.addEventListener('click', () => {
+              modal.style.display = 'block';
+            });
+          }
+
+          window.addEventListener('click', event => {
+            if (event.target === modal) {
+              modal.style.display = 'none';
+            }
+          });
+        }
+      })
+      .catch(err => console.error('Modal load error:', err));
+  });
+</script>
+
+
+
+</head>
+<body>
+  <div class="the-body">
+  <header class="top-bar">
+    <div class="info-bar">
+      <span>Follow Us<div class="header-social-icons">
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+      <a href="#"><i class="fa-brands fa-telegram"></i></a>
+    </div></span>
+      <span>Sign up to get FREE daily newspapers</span>
+      <span>(+234) 906-793-2143</span>
+    </div>
+    <nav class="main-nav">
+      <div class="header-top">
+
+  <div class="menu-icon">
+  <i class="fa-solid fa-bars-staggered" id="menuToggle"></i>
+  <i class="fa-solid fa-magnifying-glass" id="searchFieldMobile"></i>
+</div>
+
+
+<div class="mobile-sidebar" id="mobileSidebar">
+  <label for="sidebar-toggle" class="close-sidebar">
+    <svg class="icon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2.1 13.3C1.7134 13.6866 1.0866 13.6866 0.7 13.3V13.3C0.313401 12.9134 0.313401 12.2866 0.7 11.9L5.6 7L0.7 2.1C0.3134 1.7134 0.313401 1.0866 0.7 0.7V0.7C1.0866 0.313401 1.7134 0.313401 2.1 0.7L7 5.6L11.9 0.7C12.2866 0.3134 12.9134 0.313401 13.3 0.7V0.7C13.6866 1.0866 13.6866 1.7134 13.3 2.1L8.4 7L13.3 11.9C13.6866 12.2866 13.6866 12.9134 13.3 13.3V13.3C12.9134 13.6866 12.2866 13.6866 11.9 13.3L7 8.4L2.1 13.3Z" fill="currentColor"/>
+</svg>
+
+
+  </label>
+
+  <nav class="sidebar-nav">
+    <a href="index.html" class="active">Home</a>
+    <a href="#">About</a>
+    <a href="#">Categories</a>
+    <a href="#">Books</a>
+    <a href="#">Contact Us</a>
+  </nav>
+
+<input type="checkbox" id="toggle-mobile">
+    <div class="display2">
+        <label for="toggle-mobile" onclick="toggleTheme()">
+            <div class="circle">
+                <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM7.758 17.303a.75.75 0 0 0-1.061-1.06l-1.591 1.59a.75.75 0 0 0 1.06 1.061l1.591-1.59ZM6 12a.75.75 0 0 1-.75.75H3a.75.75 0 0 1 0-1.5h2.25A.75.75 0 0 1 6 12ZM6.697 7.757a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 0 0-1.061 1.06l1.59 1.591Z" />
+                </svg>
+                <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clip-rule="evenodd" />
+                </svg>                               
+            </div>
+        </label>
+    </div>
+
+    <div class="account"><i class="fa-solid fa-user"></i> </div>
+
+    
+
+</div>
+
+
+    <input type="checkbox" id="toggle">
+    <div class="display">
+        <label for="toggle" onclick="toggleTheme()">
+            <div class="circle">
+                <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM7.758 17.303a.75.75 0 0 0-1.061-1.06l-1.591 1.59a.75.75 0 0 0 1.06 1.061l1.591-1.59ZM6 12a.75.75 0 0 1-.75.75H3a.75.75 0 0 1 0-1.5h2.25A.75.75 0 0 1 6 12ZM6.697 7.757a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 0 0-1.061 1.06l1.59 1.591Z" />
+                </svg>
+                <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clip-rule="evenodd" />
+                </svg>                               
+            </div>
+        </label>
+    </div>
+    
+    <div class="logo-container">
+      <div class="logo-circle">
+        <img src="Wi 250.png" alt="Logo" class="logo" id="site-logo" />
+      </div>
+      <h1 class="site-title">WORD INTELLIGENCE</h1>
+    </div>
+
+    <div class="user-icon"><i class="fa-solid fa-user"></i></div>
+  </div>
+
+  <nav class="nav-menu">
+    <a href="index.html">Home</a>
+    <a href="#">About</a>
+    <a href="#">Categories</a>
+    <a href="#">Books</a>
+    <a href="#">Contact Us</a>
+  </nav>
+    </nav>
+
+    <!-- <div class="breadcrumb-bar">
+  <div class="breadcrumbs">
+    <a href="index.html">HOME</a>
+    <span>/</span>
+    <a href="#">CATEGORIES</a>
+    <span>/</span>
+    <a href="#">JESUS</a>
+  </div>
+</div> -->
+
+  </header>
+
+  <main class="blog-grid-container">
+    <aside class="sidebar">
+      <div class="search-bar">
+        <input type="search" id="searchFieldDesktop" placeholder="Explore..." />
+        <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+      </div>
+<!-- <div class="category-widget">
+  <h4>Categories</h4>
+  <ul class="category-list">
+    <li><a href="#">The Word</a></li>
+    <li><a href="#">Faith</a></li>
+    <li><a href="#">Your Identity</a></li>
+    <li><a href="#">Love</a></li>
+    <li><a href="#">Wisdom</a></li>
+    <li><a href="#">The Kingdom</a></li>
+    <li class="see-all"><a href="#">▸ See all</a></li>
+  </ul>
+</div> -->
+
+<div class="image-download">
+  <div class="cover-image">
+  <img src="Wi 25_001_According to The Time of Life.jpg" alt="">
+  </div>
+  
+  <div class="image-buttons">
+  <button class="download-image"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.3574 8.88325V3.18676C10.3574 2.97546 10.2734 2.77281 10.124 2.6234C9.97459 2.47398 9.77194 2.39005 9.56064 2.39005C9.34934 2.39005 9.14669 2.47398 8.99728 2.6234C8.84787 2.77281 8.76393 2.97546 8.76393 3.18676V8.88325L6.99523 6.67158C6.93113 6.58625 6.85054 6.51467 6.75825 6.46109C6.66595 6.40751 6.56383 6.37302 6.45795 6.35966C6.35207 6.3463 6.24459 6.35435 6.14188 6.38333C6.03917 6.41232 5.94333 6.46164 5.86005 6.52837C5.77677 6.5951 5.70774 6.67788 5.65707 6.77181C5.60639 6.86573 5.5751 6.96887 5.56506 7.07512C5.55502 7.18137 5.56642 7.28855 5.59859 7.3903C5.63077 7.49205 5.68306 7.58631 5.75236 7.66747L8.9392 11.651C9.01386 11.7441 9.10845 11.8192 9.21601 11.8708C9.32357 11.9224 9.44134 11.9492 9.56064 11.9492C9.67994 11.9492 9.79771 11.9224 9.90527 11.8708C10.0128 11.8192 10.1074 11.7441 10.1821 11.651L13.3689 7.66747C13.4382 7.58631 13.4905 7.49205 13.5227 7.3903C13.5549 7.28855 13.5663 7.18137 13.5562 7.07512C13.5462 6.96887 13.5149 6.86573 13.4642 6.77181C13.4135 6.67788 13.3445 6.5951 13.2612 6.52837C13.178 6.46164 13.0821 6.41232 12.9794 6.38333C12.8767 6.35435 12.7692 6.3463 12.6633 6.35966C12.5574 6.37302 12.4553 6.40751 12.363 6.46109C12.2707 6.51467 12.1902 6.58625 12.1261 6.67158L10.3574 8.88325Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.69434 12.6469L5.8627 10.3571H3.98405C3.56145 10.3571 3.15615 10.525 2.85733 10.8239C2.5585 11.1227 2.39063 11.528 2.39062 11.9506V15.1374C2.39063 15.56 2.5585 15.9653 2.85733 16.2641C3.15615 16.563 3.56145 16.7308 3.98405 16.7308H15.138C15.5606 16.7308 15.9659 16.563 16.2647 16.2641C16.5636 15.9653 16.7314 15.56 16.7314 15.1374V11.9506C16.7314 11.528 16.5636 11.1227 16.2647 10.8239C15.9659 10.525 15.5606 10.3571 15.138 10.3571H13.2594L11.4269 12.6469C11.203 12.9268 10.919 13.1527 10.596 13.308C10.2729 13.4632 9.91906 13.5438 9.56063 13.5438C9.20221 13.5438 8.84837 13.4632 8.52532 13.308C8.20226 13.1527 7.91826 12.9268 7.69434 12.6469ZM13.5446 12.7473C13.3333 12.7473 13.1306 12.8312 12.9812 12.9806C12.8318 13.13 12.7479 13.3327 12.7479 13.544C12.7479 13.7553 12.8318 13.9579 12.9812 14.1074C13.1306 14.2568 13.3333 14.3407 13.5446 14.3407H13.5526C13.7639 14.3407 13.9665 14.2568 14.1159 14.1074C14.2653 13.9579 14.3493 13.7553 14.3493 13.544C14.3493 13.3327 14.2653 13.13 14.1159 12.9806C13.9665 12.8312 13.7639 12.7473 13.5526 12.7473H13.5446Z" fill="white"/>
+</svg>Download</button>
+  <button class="share-image"> <a href="read.html"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_266_641)">
+<path d="M15.5861 5.87423L10.1399 1.17125C9.66314 0.759546 8.91179 1.09377 8.91179 1.73331V4.21045C3.94133 4.26736 0 5.26353 0 9.97397C0 11.8752 1.22478 13.7587 2.57863 14.7434C3.00111 15.0507 3.60321 14.665 3.44744 14.1669C2.04433 9.67963 4.11295 8.48836 8.91179 8.41932V11.1397C8.91179 11.7803 9.66372 12.113 10.1399 11.7018L15.5861 6.99836C15.9287 6.70247 15.9291 6.17052 15.5861 5.87423Z" fill="black"/>
+</g>
+<defs>
+<clipPath id="clip0_266_641">
+<rect width="15.8432" height="15.8432" fill="white"/>
+</clipPath>
+</defs>
+</svg>Share</a></button>
+  </div>
+</div>
+
+<div class="most-viewed-widget">
+  <h4>Most Read</h4>
+  <ul class="most-viewed-list">
+    <li>
+      <span class="post-title">I’ll Never Leave You</span>
+      <span class="post-meta">PROMISES - JUNE 1, 2024</span>
+    </li>
+    <li>
+      <span class="post-title">Seated Far Above</span>
+      <span class="post-meta">YOUR IDENTITY - MAY 27, 2024</span>
+    </li>
+    <li>
+      <span class="post-title">We Have A Vineyard To Dress</span>
+      <span class="post-meta">THE KINGDOM - APRIL 10, 2024</span>
+    </li>
+    <li>
+      <span class="post-title">Faith is Our Delivery</span>
+      <span class="post-meta">FAITH - JULY 1, 2024</span>
+    </li>
+    <li>
+      <span class="post-title">Scoop of Love</span>
+      <span class="post-meta">LOVE - FEB 11, 2024</span>
+    </li>
+  </ul>
+  <div class="see-more">
+    <a href="#">▸ See more</a>
+  </div>
+</div>
+
+      <div class="widget-gallery">
+        <h4>Gallery</h4>
+        <div class="gallery-grid">
+          <div class="thumb">
+            <img src="Wi 25_001_According to The Time of Life.jpg">
+          </div>
+          <div class="thumb">
+            <img src="Wi 25_002_The Word_Sufficient for the Evil Day.jpg">
+          </div>
+          <div class="thumb">
+            <img src="Wi 25_003_Sin is a Bait.jpg">
+          </div>
+          <div class="thumb">
+            <img src="Wi 25_004_Be Audacious.jpg">
+          </div>
+          <div class="thumb">
+            <img src="Wi 25_005_Is this not the fast I Have chosen.jpg">
+          </div>
+          <div class="thumb">
+            <img src="Wi 25_006_Wait on the Lord.jpg">
+          </div>
+        </div>
+      </div>
+
+      <div class="wrapper">
+      <header>
+        <p class="current-date"></p>
+        <div class="icons">
+          <span id="prev" class="material-symbols-rounded">◀</span>
+          <span id="next" class="material-symbols-rounded">▶</span>
+        </div>
+      </header>
+      <div class="calendar">
+        <ul class="weeks">
+          <li>Sun</li>
+          <li>Mon</li>
+          <li>Tue</li>
+          <li>Wed</li>
+          <li>Thu</li>
+          <li>Fri</li>
+          <li>Sat</li>
+        </ul>
+        <div class="calender-line"></div>
+        <ul class="days"></ul>
+      </div>
+
+      <div class="calendar-footer">
+        <div class="date-badge">
+          <span>Today</span>
+          <strong>25</strong>
+        </div>
+        <div class="date-details">
+          <h4>The Universal Set of Faith</h4>
+        </div>
+        <button class="read-now">Read Now</button>
+      </div>
+    </div>
+
+    </aside>
+
+    <section class="text-content">
+      <div class="search-card">
+          <div class="search-text">
+            <h2 class="search-title">Obedience may be costly, faith may be risky</h2>
+            <div class="search-meta">
+              <span class="category">JESUS - AUG. 6, 2025</span>
+      <span class="read-time">3 MIN READ</span>
+    </div>
+
+    <div style="width: 100%;" class="audio-width">
+    <div class="audio-player">
+    <button class="play-button" id="playBtn">
+      <i class="fa-solid fa-play"></i>
+    </button>
+
+    <div class="audio-info">
+      <span class="audio-title">Listen to this dose</span>
+    </div>
+
+    <!-- This must point to your actual audio file -->
+    <audio id="audioFile" src="audio/sample-audio.mp3"></audio>
+  </div>
+  </div>
+
+
+    <p class="blog-text">
+      As previously remarked, “Obedience may be costly, faith may be risky, but the results are priceless” (Heb. 11:7/27). The proof of faith is ‘prove’; the subject will remain theoretical and abstract until demonstrated. Faith is justified by her results! But these results can only be arrived at by certain steps, in mathematics we call them workings (proof). 
+
+For example, in 1 Peter 2:24 (Amplified Bible), “He personally carried our sins in His body on the cross [willingly offering Himself on it, as on an altar of sacrifice], so that we might die to sin [becoming immune from the penalty and power of sin] and live for righteousness; for by His wounds you [who believe] have been healed”. 
+
+The Word of God is prophetic (2 Pet. 1:19), therefore we could have a sight of our future in the present. In between our present and that future is where the activities of faith come into play; ‘Healing, health and wholeness’ are His promises (our legal rights), but may not be our current living conditions. This explains that every one of our legal statuses in Christ (new creation – 2 Cor. 5:17, the righteousness of God – 2 Cor. 5:21, royal priesthood – 1 Pet. 2:9 and many more) are not rather automatic but consciously worked into, which is faith!
+
+The labour of the fool weary them all, because he knows not his way to the city – Eccl. 5:15. Until we take the right step, we’ll never arrive at the right result. (to be continued…)
+</i></b>
+ </p>
+  
+  </div>  
+</div>
+
+<div class="download-sec">
+<div class="image-download">
+  <div class="cover-image">
+  <img src="Wi 25_001_According to The Time of Life.jpg" alt="">
+  </div>
+  
+  <div class="image-buttons">
+  <button class="download-image"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.3574 8.88325V3.18676C10.3574 2.97546 10.2734 2.77281 10.124 2.6234C9.97459 2.47398 9.77194 2.39005 9.56064 2.39005C9.34934 2.39005 9.14669 2.47398 8.99728 2.6234C8.84787 2.77281 8.76393 2.97546 8.76393 3.18676V8.88325L6.99523 6.67158C6.93113 6.58625 6.85054 6.51467 6.75825 6.46109C6.66595 6.40751 6.56383 6.37302 6.45795 6.35966C6.35207 6.3463 6.24459 6.35435 6.14188 6.38333C6.03917 6.41232 5.94333 6.46164 5.86005 6.52837C5.77677 6.5951 5.70774 6.67788 5.65707 6.77181C5.60639 6.86573 5.5751 6.96887 5.56506 7.07512C5.55502 7.18137 5.56642 7.28855 5.59859 7.3903C5.63077 7.49205 5.68306 7.58631 5.75236 7.66747L8.9392 11.651C9.01386 11.7441 9.10845 11.8192 9.21601 11.8708C9.32357 11.9224 9.44134 11.9492 9.56064 11.9492C9.67994 11.9492 9.79771 11.9224 9.90527 11.8708C10.0128 11.8192 10.1074 11.7441 10.1821 11.651L13.3689 7.66747C13.4382 7.58631 13.4905 7.49205 13.5227 7.3903C13.5549 7.28855 13.5663 7.18137 13.5562 7.07512C13.5462 6.96887 13.5149 6.86573 13.4642 6.77181C13.4135 6.67788 13.3445 6.5951 13.2612 6.52837C13.178 6.46164 13.0821 6.41232 12.9794 6.38333C12.8767 6.35435 12.7692 6.3463 12.6633 6.35966C12.5574 6.37302 12.4553 6.40751 12.363 6.46109C12.2707 6.51467 12.1902 6.58625 12.1261 6.67158L10.3574 8.88325Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7.69434 12.6469L5.8627 10.3571H3.98405C3.56145 10.3571 3.15615 10.525 2.85733 10.8239C2.5585 11.1227 2.39063 11.528 2.39062 11.9506V15.1374C2.39063 15.56 2.5585 15.9653 2.85733 16.2641C3.15615 16.563 3.56145 16.7308 3.98405 16.7308H15.138C15.5606 16.7308 15.9659 16.563 16.2647 16.2641C16.5636 15.9653 16.7314 15.56 16.7314 15.1374V11.9506C16.7314 11.528 16.5636 11.1227 16.2647 10.8239C15.9659 10.525 15.5606 10.3571 15.138 10.3571H13.2594L11.4269 12.6469C11.203 12.9268 10.919 13.1527 10.596 13.308C10.2729 13.4632 9.91906 13.5438 9.56063 13.5438C9.20221 13.5438 8.84837 13.4632 8.52532 13.308C8.20226 13.1527 7.91826 12.9268 7.69434 12.6469ZM13.5446 12.7473C13.3333 12.7473 13.1306 12.8312 12.9812 12.9806C12.8318 13.13 12.7479 13.3327 12.7479 13.544C12.7479 13.7553 12.8318 13.9579 12.9812 14.1074C13.1306 14.2568 13.3333 14.3407 13.5446 14.3407H13.5526C13.7639 14.3407 13.9665 14.2568 14.1159 14.1074C14.2653 13.9579 14.3493 13.7553 14.3493 13.544C14.3493 13.3327 14.2653 13.13 14.1159 12.9806C13.9665 12.8312 13.7639 12.7473 13.5526 12.7473H13.5446Z" fill="white"/>
+</svg>Download</button>
+  <button class="share-image"> <a href="read.html"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_266_641)">
+<path d="M15.5861 5.87423L10.1399 1.17125C9.66314 0.759546 8.91179 1.09377 8.91179 1.73331V4.21045C3.94133 4.26736 0 5.26353 0 9.97397C0 11.8752 1.22478 13.7587 2.57863 14.7434C3.00111 15.0507 3.60321 14.665 3.44744 14.1669C2.04433 9.67963 4.11295 8.48836 8.91179 8.41932V11.1397C8.91179 11.7803 9.66372 12.113 10.1399 11.7018L15.5861 6.99836C15.9287 6.70247 15.9291 6.17052 15.5861 5.87423Z" fill="black"/>
+</g>
+<defs>
+<clipPath id="clip0_266_641">
+<rect width="15.8432" height="15.8432" fill="white"/>
+</clipPath>
+</defs>
+</svg>Share</a></button>
+  </div>
+</div>
+</div>
+ 
+
+      <div class="pagination">
+       <div class="pagination-left"><button class="pagination-scroll-left" disabled><i class="fa-solid fa-angle-left"></i>  Previous Post</button>
+        </div>
+        
+        <div class="pagination-right">
+        <button class="pagination-scroll-right">Next Post  <i class="fa-solid fa-angle-right"></i></button>
+        </div>
+</div>
+
+<div class="most-read-post">
+      <div class="most-read-main">
+        <h2 class="most-read-title">Related Posts</h2>
+        <a href="#"><p class="see-more">See more<svg width="10" height="10" viewBox="0 0 299 299" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M74.171 0.488964L74.171 30.1186L247.934 30.1186L0.85251 277.2L11.3633 287.637L21.8006 298.148L268.882 51.0668L268.882 224.83L298.512 224.83L298.512 0.488983L74.171 0.488964Z" fill="black"/>
+</svg> 
+</p> </a>
+      </div>
+
+    <div class="category-grid">
+  <div class="category-card">
+    <img src="I'll never leave you.jpg" alt="Faith Card Image" class="category-image" />
+    
+    <div class="category-content">
+      <div class="post-meta">
+                <span class="category">FAITH-</span>
+                <span class="date">SEPT 6, 2024</span>
+            </div>
+      <h3 class="category-title">I will Never Leave You</h3>
+    </div>
+  </div>
+
+  <div class="category-card">
+    <img src="seated far above.jpg" alt="Faith Card Image" class="category-image" />
+    
+    <div class="category-content">
+      <div class="post-meta">
+                <span class="category">FAITH-</span>
+                <span class="date">SEPT 6, 2024</span>
+            </div>
+      <h3 class="category-title">Seated Far Above</h3>
+    </div>
+  </div>
+
+  <div class="category-card">
+    <img src="quickened.jpg" alt="Faith Card Image" class="category-image" />
+    
+    <div class="category-content">
+      <div class="post-meta">
+                <span class="category">FAITH-</span>
+                <span class="date">SEPT 6, 2024</span>
+            </div>
+      <h3 class="category-title">Quickened by The Spirit</h3>
+    </div>
+  </div>
+
+  <div class="category-card">
+    <img src="I'll make a way of escape.jpg" alt="Faith Card Image" class="category-image" />
+    
+    <div class="category-content">
+      <div class="post-meta">
+                <span class="category">FAITH-</span>
+                <span class="date">SEPT 6, 2024</span>
+            </div>
+      <h3 class="category-title">I Will Make a Way of Escape</h3>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<!-- =================COMMENTS================== -->
+<div class="comments-container">
+  <h2 class="comments-title">Comment</h2>
+
+  <div class="comments-box">
+    <div class="comments-header">
+      <svg width="50" height="51" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.01985 12.4191C4.72919 12.4191 4.48045 12.3157 4.27364 12.1088C4.06683 11.902 3.96324 11.6531 3.96289 11.3621V5.02034C3.96289 4.72968 4.06647 4.48094 4.27364 4.27413C4.4808 4.06731 4.72954 3.96373 5.01985 3.96338H13.4755C13.7662 3.96338 14.0151 4.06696 14.2223 4.27413C14.4294 4.48129 14.5329 4.73003 14.5325 5.02034V14.533L12.4186 12.4191H5.01985Z" fill="black"/>
+<path d="M2.37793 0.661011C1.91052 0.661022 1.494 0.834985 1.16406 1.16492C0.834416 1.49461 0.659869 1.91071 0.660156 2.37781V13.4852L1.78809 12.3583L3.70898 10.4374H10.834C11.3009 10.4373 11.7171 10.2632 12.0469 9.93347C12.3766 9.60368 12.5502 9.18747 12.5508 8.72058V2.37781C12.5507 1.91048 12.3771 1.49361 12.0469 1.16394C11.7172 0.834893 11.3006 0.661577 10.834 0.661011H2.37793Z" fill="black" stroke="#F3F3F3" stroke-width="1.3212"/>
+</svg>
+
+      <span class="comment-count">0 Comment</span>
+    </div>
+
+    <!-- User New Comment -->
+    <div class="write-comment">
+      <textarea id="comment-text" placeholder="Be the first to comment..."></textarea>
+    </div>
+
+    <!-- Comment Form -->
+    <form id="comment-form" class="comment-form">
+      <div class="form-group">
+        <label>Name <span>*</span></label>
+        <input type="text" id="comment-name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email <span>*</span></label>
+        <input type="email" id="comment-email" placeholder="yourname@gmail.com" required>
+      </div>
+
+      <button type="submit" class="comment-submit">ADD COMMENT</button>
+    </form>
+
+  </div>
+</div>
+
+    </section>
+
+
+
+  </main>
+
+  <footer class="footer">
+  <div class="footer-column">
+    <p class="footer-quote">Thy Word has made me<br>wiser than my enemies</p>
+    <p class="footer-copy">© 2024 <strong>Word Intelligence</strong></p>
+    <div class="social-icons">
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+      <a href="#"><i class="fa-brands fa-telegram"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-logo">
+    <img src="Wi-dark.png" alt="Word Intelligence Logo" />
+    <p>WORD INTELLIGENCE</p>
+  </div>
+
+  <div class="footer-subscribe">
+    <h4>Subscribe to Newsletters</h4>
+    <div class="subscribe-form">
+      <input type="email" placeholder="Enter your email" />
+      <span class="email-icon"><i class="fa-regular fa-envelope"></i></span>
+      <button class="subscribe-button">Subscribe</button>
+    </div>
+    
+  </div>
+</footer>
+</div>
+
+
+
+  <script>
+    const playBtn = document.getElementById('playBtn');
+    const audio = document.getElementById('audioFile');
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+      } else {
+        audio.pause();
+        playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Custom Audio Player</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      padding: 30px;
+    }
+
+    .audio-player {
+      display: flex;
+      align-items: center;
+      background: #e9e9e9;
+      padding: 10px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .audio-player button {
+      background: #2c9bbd;
+      border: none;
+      color: white;
+      padding: 10px;
+      margin: 0 8px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .progress-container {
+      flex: 1;
+      height: 5px;
+      background: #ccc;
+      border-radius: 5px;
+      position: relative;
+      margin: 0 10px;
+    }
+
+    .progress {
+      height: 100%;
+      background: #2c9bbd;
+      width: 0%;
+      border-radius: 5px;
+    }
+
+    .time {
+      font-size: 14px;
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="audio-player">
+  <button id="playPauseBtn">►</button>
+  <div class="progress-container" id="progressContainer">
+    <div class="progress" id="progress"></div>
+  </div>
+  <div class="time" id="timeDisplay">0:00 / 0:00</div>
+  <audio id="audio" src="your-audio-file.mp3"></audio>
+</div>
+
+<script>
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const audio = document.getElementById('audio');
+  const progress = document.getElementById('progress');
+  const progressContainer = document.getElementById('progressContainer');
+  const timeDisplay = document.getElementById('timeDisplay');
+
+  let isPlaying = false;
+
+  playPauseBtn.addEventListener('click', () => {
+    if (isPlaying) {
+      audio.pause();
+      playPauseBtn.textContent = '►';
+    } else {
+      audio.play();
+      playPauseBtn.textContent = '❚❚';
+    }
+    isPlaying = !isPlaying;
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    const duration = audio.duration;
+    const currentTime = audio.currentTime;
+    const progressPercent = (currentTime / duration) * 100;
+    progress.style.width = `${progressPercent}%`;
+
+    const formatTime = (time) => {
+      const mins = Math.floor(time / 60);
+      const secs = Math.floor(time % 60);
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    };
+
+    timeDisplay.textContent = `${formatTime(currentTime)} / ${formatTime(duration)}`;
+  });
+
+  progressContainer.addEventListener('click', (e) => {
+    const width = progressContainer.clientWidth;
+    const clickX = e.offsetX;
+    const duration = audio.duration;
+    audio.currentTime = (clickX / width) * duration;
+  });
+</script>
+
+</body>
+</html>
